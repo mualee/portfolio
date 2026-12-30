@@ -11,7 +11,12 @@ export const site = {
 	email: "mualee072@gmail.com",
 	phone: "+8562055188317",
 	phoneLabel: "20 55188317",
-	employer: { name: "SSMI Laos", alternateName: ["ssmilaos", "SSMI"] },
+	employer: {
+		name: "SSMI Laos",
+		legalName: "ສະຖາບັນການເງິນຈຸລະພາກທີ່ຮັບເງິນຝາກ ສິນຊັບເມືອງເໜືອ ຈຳກັດ",
+		alternateName: ["ssmilaos", "SSMI", "ສິນຊັບເມືອງເໜືອ"],
+		url: "https://ssmilaos.com",
+	},
 	geo: { region: "LA", placename: "Luang Prabang, Laos" },
 	social: {
 		github: "https://github.com/mualee",
@@ -19,7 +24,7 @@ export const site = {
 		whatsapp: "https://wa.me/8562055188317",
 	},
 	keywords: [
-		"mualee", "Mua Lee", "mualee.com", "mualee VF", "ມົວລີ", "ມົວ ລີ", "SSMI Laos", "ssmilaos",
+		"mualee", "Mua Lee", "mualee.com", "mualee VF", "ມົວລີ", "ມົວ ລີ", "SSMI Laos", "ssmilaos", "ສິນຊັບເມືອງເໜືອ",
 		"frontend developer", "web developer", "react developer", "next.js developer",
 		"developer laos", "lao developer", "ນັກພັດທະນາເວັບ", "ນັກພັດທະນາ",
 	],
