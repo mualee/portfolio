@@ -64,6 +64,8 @@ export function Hero() {
 					</SceneBoundary>
 				)}
 			</div>
+			{/* Fades the particles out behind the copy so it stays readable. */}
+			<div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/75 via-45% to-transparent to-65% lg:bg-gradient-to-r lg:via-background/70 lg:via-35% lg:to-60%" />
 
 			<div className="container mx-auto pointer-events-none relative flex flex-col justify-end gap-8 px-5 pb-12 pt-10 md:px-8 lg:pb-16">
 				<Image

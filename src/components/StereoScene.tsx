@@ -6,10 +6,11 @@ import { AnaglyphEffect } from "three/examples/jsm/effects/AnaglyphEffect.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { PerformanceMonitor } from "@react-three/drei";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { Particles } from "./Particles";
 import { useStereo } from "@/store/stereo";
 
-// Physics engine and card model are large, so the spheres show first.
+// Physics engine and card model are large, so the particles show first.
 const Card3d = lazy(() => import("./card3d"));
 
 const CAMERA_Z = 11;
@@ -47,7 +48,7 @@ function StereoRenderer() {
 	}, [gl, size.width, size.height, viewport.dpr]);
 
 	// Default stereo focus is 10 units; the camera sits at 11, so the card
-	// lands near the screen plane while spheres sit in front of and behind it.
+	// lands near the screen plane while particles sit in front of and behind it.
 	useFrame(({ gl, scene, camera }) => {
 		if (on && effect.current) effect.current.render(scene, camera);
 		else gl.render(scene, camera);
@@ -68,67 +69,12 @@ function Studio({ dark }) {
 		};
 	}, [gl, scene]);
 	// Opaque paper: the fringes need a real colour to mix with.
-	return <color attach="background" args={[dark ? PAPER.dark : PAPER.light]} />;
-}
-
-function random(seed) {
-	return () => {
-		seed = (seed * 16807) % 2147483647;
-		return seed / 2147483647;
-	};
-}
-
-/** Scatters spheres through the view, keeping them clear of the copy and the card. */
-function scatter(count, aspect, wide) {
-	const rnd = random(20);
-	const out = [];
-	for (let tries = 0; out.length < count && tries < 6000; tries++) {
-		const x = rnd() * 2.3 - 1.15;
-		const y = rnd() * 2.3 - 1.15;
-		const z = (wide ? 4.5 : 2) - rnd() * 24;
-		const half = Math.tan((FOV * Math.PI) / 360) * (CAMERA_Z - z);
-		const r = 0.12 + rnd() ** 2 * 0.42;
-		const rx = r / (half * aspect);
-		const ry = r / half;
-		const onCopy = wide ? x - rx < 0.12 && y - ry < 0.5 : y - ry < 0.12;
-		const onCard = wide && Math.abs(x - 0.52) < 0.22 + rx && z > -2;
-		if (onCopy || onCard) continue;
-		const p = new THREE.Vector3(x * half * aspect, y * half, z);
-		if (out.some((o) => o.p.distanceTo(p) < o.r + r + 0.5)) continue;
-		out.push({ p, r, phase: rnd() * Math.PI * 2 });
-	}
-	return out;
-}
-
-function Spheres({ wide, still }) {
-	const mesh = useRef(null);
-	const { width, height } = useThree((s) => s.size);
-	const aspect = width / height;
-	const count = wide ? 90 : 40;
-	const items = useMemo(() => scatter(count, aspect, wide), [count, aspect, wide]);
-	const dummy = useMemo(() => new THREE.Object3D(), []);
-
-	useFrame(({ clock }) => {
-		const t = still ? 0 : clock.elapsedTime * 0.35;
-		items.forEach(({ p, r, phase }, i) => {
-			dummy.position.set(
-				p.x + Math.cos(t + phase) * 0.12,
-				p.y + Math.sin(t * 1.3 + phase) * 0.18,
-				p.z,
-			);
-			dummy.scale.setScalar(r);
-			dummy.updateMatrix();
-			mesh.current.setMatrixAt(i, dummy.matrix);
-		});
-		mesh.current.count = items.length;
-		mesh.current.instanceMatrix.needsUpdate = true;
-	});
-
+	const paper = dark ? PAPER.dark : PAPER.light;
 	return (
-		<instancedMesh ref={mesh} args={[null, null, count]} frustumCulled={false}>
-			<sphereGeometry args={[1, 40, 24]} />
-			<meshStandardMaterial color="#ffffff" metalness={1} roughness={0.06} />
-		</instancedMesh>
+		<>
+			<color attach="background" args={[paper]} />
+			<fogExp2 attach="fog" args={[paper, 0.035]} />
+		</>
 	);
 }
 
@@ -145,12 +91,27 @@ function Parallax({ wide, still }) {
 	return null;
 }
 
-function Card() {
+/** Horizontal centre of the card, in world units at the screen plane. */
+function useCardX() {
 	const { width, height } = useThree((s) => s.size);
-	const halfWidth = Math.tan((FOV * Math.PI) / 360) * CAMERA_Z * (width / height);
-	const x = halfWidth * 0.52;
-	// Joints are built once from their start position, so remount when it moves.
-	return <Card3d key={Math.round(x * 10)} x={x} />;
+	return Math.tan((FOV * Math.PI) / 360) * CAMERA_Z * (width / height) * 0.52;
+}
+
+function Contents({ wide, still, dark }) {
+	// Joints and particle positions are built once from this, so step it coarsely.
+	const cardX = Math.round(useCardX() * 10) / 10;
+	return (
+		<>
+			<Suspense fallback={null}>
+				<Particles wide={wide} still={still} dark={dark} cardX={cardX} />
+			</Suspense>
+			{wide && (
+				<Suspense fallback={null}>
+					<Card3d key={cardX} x={cardX} />
+				</Suspense>
+			)}
+		</>
+	);
 }
 
 export default function StereoScene({ wide, active, still }) {
@@ -175,12 +136,7 @@ export default function StereoScene({ wide, active, still }) {
 			<Studio dark={dark} />
 			<ambientLight intensity={Math.PI * 0.6} />
 			<Parallax wide={wide} still={still} />
-			<Spheres wide={wide} still={still} />
-			{wide && (
-				<Suspense fallback={null}>
-					<Card />
-				</Suspense>
-			)}
+			<Contents wide={wide} still={still} dark={dark} />
 			<StereoRenderer />
 		</Canvas>
 	);

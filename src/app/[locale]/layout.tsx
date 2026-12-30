@@ -44,7 +44,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 			"max-snippet": -1,
 			"max-video-preview": -1,
 		},
-		other: { "geo.region": site.geo.region, "geo.placename": site.geo.placename },
+		other: {
+			"geo.region": site.geo.region,
+			"geo.placename": site.geo.placename,
+			"geo.position": `${site.geo.latitude};${site.geo.longitude}`,
+			ICBM: `${site.geo.latitude}, ${site.geo.longitude}`,
+		},
 	};
 }
 

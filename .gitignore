@@ -1,9 +1,7 @@
 node_modules
-node_modules
-dist
-build
-.env
-.vscode
 .next
 next-env.d.ts
 *.tsbuildinfo
+.env*
+.DS_Store
+.vscode

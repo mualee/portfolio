@@ -1,8 +1,8 @@
 /** Facts about the site that do not depend on the language. */
 export const site = {
 	url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mualee.com").replace(/\/$/, ""),
-	/** Bump when the content changes; feeds the sitemap and structured data. */
-	updated: "2026-12-30",
+	/** Last commit date, set in next.config.ts. Feeds the sitemap, JSON-LD and llms.txt. */
+	updated: process.env.SITE_UPDATED ?? new Date().toISOString().slice(0, 10),
 	created: "2024-01-01",
 	gtmId: "GTM-PDQLSP2M",
 	name: "Mua Lee",
@@ -17,7 +17,8 @@ export const site = {
 		alternateName: ["ssmilaos", "SSMI", "ສິນຊັບເມືອງເໜືອ"],
 		url: "https://ssmilaos.com",
 	},
-	geo: { region: "LA", placename: "Luang Prabang, Laos" },
+	/** City centre of Luang Prabang, not a street address. */
+	geo: { region: "LA-LP", placename: "Luang Prabang, Laos", latitude: 19.8856, longitude: 102.1347 },
 	social: {
 		github: "https://github.com/mualee",
 		facebook: "https://www.facebook.com/mualee.vf/",
@@ -27,10 +28,6 @@ export const site = {
 		"mualee", "Mua Lee", "mualee.com", "mualee VF", "ມົວລີ", "ມົວ ລີ", "SSMI Laos", "ssmilaos", "ສິນຊັບເມືອງເໜືອ",
 		"frontend developer", "web developer", "react developer", "next.js developer",
 		"developer laos", "lao developer", "ນັກພັດທະນາເວັບ", "ນັກພັດທະນາ",
-	],
-	knowsAbout: [
-		"Web Development", "React", "Next.js", "TypeScript", "JavaScript", "Node.js",
-		"Tailwind CSS", "Three.js", "UI/UX Design", "Software Testing",
 	],
 };
 
@@ -42,5 +39,3 @@ export const pages = [
 
 /** Pages kept out of search results. */
 export const privatePaths = ["/login", "/dashboard", "/posts"];
-
-export const faqKeys = ["who", "ssmi", "tech", "contact"] as const;

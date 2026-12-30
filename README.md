@@ -17,6 +17,8 @@ pnpm lint && pnpm typecheck
 | Site facts used by SEO (contact, employer, keywords, last update) | `src/seo/site.ts` |
 | Page metadata and hreflang | `src/seo/metadata.ts` |
 | Structured data | `src/seo/JsonLd.tsx` |
+| Answers and facts for search and AI engines | `src/seo/content.ts`, `src/seo/llms.ts` |
+| Hero particles (snow in December and January) | `src/components/Particles.tsx` |
 | Sitemap, robots, manifest, llms.txt, social image | `src/app/` |
 | Pages | `src/app/[locale]/` |
 | Skills and photos | `src/constants/` |
@@ -29,3 +31,5 @@ To add a public page, add it to `pages` in `src/seo/site.ts` so it reaches the s
 `NEXT_PUBLIC_SITE_URL` overrides the default `https://mualee.com`.
 
 `/login`, `/dashboard` and `/posts` are a front-end demo without real authentication.
+
+Particle textures in `public/textures/sprites` come from three.js (MIT).

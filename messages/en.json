@@ -9,9 +9,15 @@
       "title": "Photos",
       "description": "Portrait photos of Mua Lee (ມົວລີ), frontend web developer from Luang Prabang, Laos."
     },
-    "login": { "title": "Login" },
-    "dashboard": { "title": "Dashboard" },
-    "posts": { "title": "Posts" },
+    "login": {
+      "title": "Login"
+    },
+    "dashboard": {
+      "title": "Dashboard"
+    },
+    "posts": {
+      "title": "Posts"
+    },
     "ogTagline": "Frontend Developer & Software Tester",
     "ogPlace": "Luang Prabang, Laos"
   },
@@ -40,7 +46,10 @@
     "system": "System"
   },
   "hero": {
-    "name": ["Mua", "LEE"],
+    "name": [
+      "Mua",
+      "LEE"
+    ],
     "role": "Frontend Developer & Software Tester",
     "intro": "I build accessible, responsive, and performant web applications with modern technologies.",
     "work": "View my work",
@@ -95,19 +104,23 @@
     "items": {
       "who": {
         "q": "Who is Mua Lee (ມົວລີ)?",
-        "a": "Mua Lee (ມົວລີ, also written MuaLee or mualee) is a full-stack developer at SSMI Laos, building modern web applications with React, TypeScript and Node.js."
+        "a": "Mua Lee (ມົວລີ, also written MuaLee or mualee) is a full-stack developer at {employer}, building modern web applications with React, TypeScript and Node.js."
+      },
+      "where": {
+        "q": "Where is Mua Lee based?",
+        "a": "Mua Lee is based in Luang Prabang, Laos, and works in Lao and English."
       },
       "ssmi": {
         "q": "What is SSMI Laos?",
-        "a": "SSMI Laos (ssmilaos, ສະຖາບັນການເງິນຈຸລະພາກທີ່ຮັບເງິນຝາກ ສິນຊັບເມືອງເໜືອ ຈຳກັດ) is a deposit-taking microfinance institution in Laos, headquartered in Luang Prabang, where Mua Lee works as a full-stack developer."
+        "a": "{employer} (ssmilaos, {employerLegal}) is a deposit-taking microfinance institution in Laos, headquartered in Luang Prabang, where Mua Lee works as a full-stack developer."
       },
       "tech": {
         "q": "What technologies does Mua Lee use?",
-        "a": "React, Next.js, TypeScript, JavaScript, Node.js, Tailwind CSS and Three.js, among other modern web technologies."
+        "a": "Frontend: {frontend}. Backend: {backend}. Other: {other}."
       },
       "contact": {
         "q": "How can I contact Mua Lee?",
-        "a": "Send an email to mualee072@gmail.com, message on WhatsApp at +856 20 55188317, or visit github.com/mualee."
+        "a": "Send an email to {email}, message on WhatsApp at {phone}, or visit {github}."
       }
     }
   },
@@ -118,7 +131,9 @@
     "location": "Location",
     "address": "Khok Va Village, Luang Prabang City, Luang Prabang Province, Laos"
   },
-  "footer": { "rights": "© {year} Mua LEE. All rights reserved." },
+  "footer": {
+    "rights": "© {year} Mua LEE. All rights reserved."
+  },
   "photo": {
     "title": "Photos",
     "alt": "Portrait of Mua Lee, photo {number}",

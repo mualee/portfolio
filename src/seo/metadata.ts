@@ -42,7 +42,12 @@ export async function pageMetadata(
 	return {
 		title: key === "home" ? { absolute: title } : title,
 		description,
-		alternates: { canonical: url, languages: languageAlternates(path) },
+		alternates: {
+			canonical: url,
+			languages: languageAlternates(path),
+			// Plain-text version of the whole site for AI assistants.
+			types: { "text/plain": `${site.url}/llms-full.txt` },
+		},
 		openGraph: {
 			type: key === "home" ? "profile" : "website",
 			url,

@@ -1,7 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl, ogImageUrl } from "./metadata";
-import { faqKeys, site } from "./site";
+import { getFaq, getSkillNames } from "./content";
+import { site } from "./site";
 
 function JsonLd({ data }: { data: object }) {
 	return (
@@ -21,6 +22,7 @@ export async function HomeJsonLd({ locale }: { locale: Locale }) {
 	const url = absoluteUrl("/", locale);
 	const personId = `${site.url}/#person`;
 	const orgId = `${site.url}/#employer`;
+	const placeId = `${site.url}/#place`;
 	const websiteId = `${site.url}/#website`;
 
 	return (
@@ -40,7 +42,14 @@ export async function HomeJsonLd({ locale }: { locale: Locale }) {
 						email: `mailto:${site.email}`,
 						telephone: site.phone,
 						sameAs: [site.social.github, site.social.facebook],
-						knowsAbout: site.knowsAbout,
+						knowsAbout: getSkillNames(t),
+						hasOccupation: {
+							"@type": "Occupation",
+							name: t("hero.role"),
+							skills: getSkillNames(t).join(", "),
+							occupationLocation: { "@type": "City", name: site.geo.placename },
+						},
+						homeLocation: { "@id": placeId },
 						knowsLanguage: ["en", "lo"],
 						nationality: { "@type": "Country", name: "Laos" },
 						worksFor: { "@id": orgId },
@@ -51,6 +60,16 @@ export async function HomeJsonLd({ locale }: { locale: Locale }) {
 						},
 					},
 					{ "@type": "Organization", "@id": orgId, ...site.employer },
+					{
+						"@type": "Place",
+						"@id": placeId,
+						name: t("meta.ogPlace"),
+						geo: {
+							"@type": "GeoCoordinates",
+							latitude: site.geo.latitude,
+							longitude: site.geo.longitude,
+						},
+					},
 					{
 						"@type": "WebSite",
 						"@id": websiteId,
@@ -69,15 +88,20 @@ export async function HomeJsonLd({ locale }: { locale: Locale }) {
 						mainEntity: { "@id": personId },
 						dateCreated: site.created,
 						dateModified: site.updated,
+						// The passages an assistant should quote or read aloud.
+						speakable: {
+							"@type": "SpeakableSpecification",
+							cssSelector: ["#about p", "#faq dl"],
+						},
 					},
 					{
 						"@type": "FAQPage",
 						"@id": `${url}#faq`,
 						inLanguage: locale,
-						mainEntity: faqKeys.map((key) => ({
+						mainEntity: getFaq(t).map(({ question, answer }) => ({
 							"@type": "Question",
-							name: t(`faq.items.${key}.q`),
-							acceptedAnswer: { "@type": "Answer", text: t(`faq.items.${key}.a`) },
+							name: question,
+							acceptedAnswer: { "@type": "Answer", text: answer },
 						})),
 					},
 				],
