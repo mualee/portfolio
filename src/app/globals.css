@@ -1,3 +1,255 @@
-html {
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%
+  }
+
+  .dark {
+    --background: 0 0% 5.1%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/*
+ * Stereo ink: the page-wide counterpart of three's AnaglyphEffect.
+ * Every .stereo element is drawn twice, once per eye, and the two inks blend
+ * back to the text colour where they overlap. --d is the depth: positive values
+ * float in front of the page when seen through red (left) / cyan (right) glasses.
+ * A dark page adds light, so the left eye sees red ink. A light page subtracts
+ * it, so the left eye sees cyan ink.
+ */
+@property --d {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+:root,
+.dark .flip {
+  --eye-left: #00c4d8;
+  --eye-right: #ff1f3d;
+  --ink-blend: multiply;
+}
+
+.dark,
+.flip {
+  --eye-left: #ff2038;
+  --eye-right: #00f2f5;
+  --ink-blend: screen;
+}
+
+/* A panel that swaps page and ink colours. */
+.flip {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+@layer components {
+  .display {
+    font-stretch: 125%;
+    font-weight: 850;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+
+  /* Lao stacks vowels and tone marks above and below the letters. */
+  .display:lang(lo) {
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+
+  .stereo {
+    --d: 0.035em;
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    color: transparent;
+    transition: --d 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .stereo[data-settled="false"] {
+    --d: 0.22em;
+  }
+
+  .stereo::before,
+  .stereo::after {
+    content: attr(data-text);
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .stereo::before {
+    color: var(--eye-left);
+    transform: translateX(var(--d));
+  }
+
+  .stereo::after {
+    color: var(--eye-right);
+    transform: translateX(calc(var(--d) * -1));
+    mix-blend-mode: var(--ink-blend);
+  }
+
+  a:hover > .stereo,
+  a:focus-visible > .stereo {
+    --d: 0.09em;
+    transition-duration: 0.35s;
+  }
+
+  .stereo-bar {
+    --d: 3px;
+    position: relative;
+    height: 10px;
+    isolation: isolate;
+    transition: --d 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .stereo-bar::before,
+  .stereo-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .stereo-bar::before {
+    background: var(--eye-left);
+    transform: translateX(var(--d));
+  }
+
+  .stereo-bar::after {
+    background: var(--eye-right);
+    transform: translateX(calc(var(--d) * -1));
+    mix-blend-mode: var(--ink-blend);
+  }
+
+  /* 3D switched off: one flat ink. */
+  [data-stereo="off"] .stereo,
+  [data-stereo="off"] .stereo-bar {
+    --d: 0px;
+  }
+
+  [data-stereo="off"] .stereo {
+    color: inherit;
+  }
+
+  [data-stereo="off"] .stereo::before,
+  [data-stereo="off"] .stereo::after {
+    content: none;
+  }
+
+  [data-stereo="off"] .stereo-bar::before {
+    background: currentColor;
+  }
+
+  [data-stereo="off"] .stereo-bar::after {
+    content: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .stereo {
+    color: CanvasText;
+  }
+
+  .stereo::before,
+  .stereo::after {
+    content: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stereo,
+  .stereo-bar {
+    transition: none;
+  }
+
+  .stereo[data-settled="false"] {
+    --d: 0.035em;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
     scroll-behavior: smooth;
+  }
 }

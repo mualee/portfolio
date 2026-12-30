@@ -1,28 +1,23 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import tseslint from 'typescript-eslint'
+import next from "eslint-config-next/core-web-vitals";
+import typescript from "eslint-config-next/typescript";
 
-export default tseslint.config(
-  { ignores: ['dist'] },
-  {
-    extends: [js.configs.recommended, ...tseslint.configs.recommended],
-    files: ['**/*.{ts,tsx}'],
-    languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-    },
-    plugins: {
-      'react-hooks': reactHooks,
-      'react-refresh': reactRefresh,
-    },
-    rules: {
-      ...reactHooks.configs.recommended.rules,
-      'react-refresh/only-export-components': [
-        'warn',
-        { allowConstantExport: true },
-      ],
-    },
-  },
-)
+const config = [
+	{ ignores: ["dist/**", ".next/**", "next-env.d.ts"] },
+	...next,
+	...typescript,
+	{
+		// three.js objects are mutated by design, and three ships without types here.
+		files: ["src/components/StereoScene.tsx", "src/components/card3d.tsx"],
+		rules: {
+			"@typescript-eslint/ban-ts-comment": "off",
+			"react-hooks/immutability": "off",
+		},
+	},
+	{
+		// Copied from react-bits, kept as published.
+		files: ["src/components/LogoLoop.tsx"],
+		rules: { "@typescript-eslint/no-explicit-any": "off" },
+	},
+];
+
+export default config;

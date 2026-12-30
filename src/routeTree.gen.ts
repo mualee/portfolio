@@ -11,26 +11,11 @@
 // Import Routes
 
 import { Route as rootRoute } from './routes/__root'
-import { Route as PhotoImport } from './routes/photo'
-import { Route as LoginImport } from './routes/login'
 import { Route as PrivateImport } from './routes/_private'
 import { Route as IndexImport } from './routes/index'
-import { Route as PrivatePostsIndexImport } from './routes/_private/posts/index'
 import { Route as PrivateDashboardIndexImport } from './routes/_private/dashboard/index'
 
 // Create/Update Routes
-
-const PhotoRoute = PhotoImport.update({
-  id: '/photo',
-  path: '/photo',
-  getParentRoute: () => rootRoute,
-} as any)
-
-const LoginRoute = LoginImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRoute,
-} as any)
 
 const PrivateRoute = PrivateImport.update({
   id: '/_private',
@@ -41,12 +26,6 @@ const IndexRoute = IndexImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRoute,
-} as any)
-
-const PrivatePostsIndexRoute = PrivatePostsIndexImport.update({
-  id: '/posts/',
-  path: '/posts/',
-  getParentRoute: () => PrivateRoute,
 } as any)
 
 const PrivateDashboardIndexRoute = PrivateDashboardIndexImport.update({
@@ -73,32 +52,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivateImport
       parentRoute: typeof rootRoute
     }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginImport
-      parentRoute: typeof rootRoute
-    }
-    '/photo': {
-      id: '/photo'
-      path: '/photo'
-      fullPath: '/photo'
-      preLoaderRoute: typeof PhotoImport
-      parentRoute: typeof rootRoute
-    }
     '/_private/dashboard/': {
       id: '/_private/dashboard/'
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof PrivateDashboardIndexImport
-      parentRoute: typeof PrivateImport
-    }
-    '/_private/posts/': {
-      id: '/_private/posts/'
-      path: '/posts'
-      fullPath: '/posts'
-      preLoaderRoute: typeof PrivatePostsIndexImport
       parentRoute: typeof PrivateImport
     }
   }
@@ -108,12 +66,10 @@ declare module '@tanstack/react-router' {
 
 interface PrivateRouteChildren {
   PrivateDashboardIndexRoute: typeof PrivateDashboardIndexRoute
-  PrivatePostsIndexRoute: typeof PrivatePostsIndexRoute
 }
 
 const PrivateRouteChildren: PrivateRouteChildren = {
   PrivateDashboardIndexRoute: PrivateDashboardIndexRoute,
-  PrivatePostsIndexRoute: PrivatePostsIndexRoute,
 }
 
 const PrivateRouteWithChildren =
@@ -122,59 +78,39 @@ const PrivateRouteWithChildren =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '': typeof PrivateRouteWithChildren
-  '/login': typeof LoginRoute
-  '/photo': typeof PhotoRoute
   '/dashboard': typeof PrivateDashboardIndexRoute
-  '/posts': typeof PrivatePostsIndexRoute
 }
 
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '': typeof PrivateRouteWithChildren
-  '/login': typeof LoginRoute
-  '/photo': typeof PhotoRoute
   '/dashboard': typeof PrivateDashboardIndexRoute
-  '/posts': typeof PrivatePostsIndexRoute
 }
 
 export interface FileRoutesById {
   __root__: typeof rootRoute
   '/': typeof IndexRoute
   '/_private': typeof PrivateRouteWithChildren
-  '/login': typeof LoginRoute
-  '/photo': typeof PhotoRoute
   '/_private/dashboard/': typeof PrivateDashboardIndexRoute
-  '/_private/posts/': typeof PrivatePostsIndexRoute
 }
 
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '' | '/login' | '/photo' | '/dashboard' | '/posts'
+  fullPaths: '/' | '' | '/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '' | '/login' | '/photo' | '/dashboard' | '/posts'
-  id:
-    | '__root__'
-    | '/'
-    | '/_private'
-    | '/login'
-    | '/photo'
-    | '/_private/dashboard/'
-    | '/_private/posts/'
+  to: '/' | '' | '/dashboard'
+  id: '__root__' | '/' | '/_private' | '/_private/dashboard/'
   fileRoutesById: FileRoutesById
 }
 
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PrivateRoute: typeof PrivateRouteWithChildren
-  LoginRoute: typeof LoginRoute
-  PhotoRoute: typeof PhotoRoute
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PrivateRoute: PrivateRouteWithChildren,
-  LoginRoute: LoginRoute,
-  PhotoRoute: PhotoRoute,
 }
 
 export const routeTree = rootRoute
@@ -188,9 +124,7 @@ export const routeTree = rootRoute
       "filePath": "__root.tsx",
       "children": [
         "/",
-        "/_private",
-        "/login",
-        "/photo"
+        "/_private"
       ]
     },
     "/": {
@@ -199,22 +133,11 @@ export const routeTree = rootRoute
     "/_private": {
       "filePath": "_private.tsx",
       "children": [
-        "/_private/dashboard/",
-        "/_private/posts/"
+        "/_private/dashboard/"
       ]
-    },
-    "/login": {
-      "filePath": "login.tsx"
-    },
-    "/photo": {
-      "filePath": "photo.tsx"
     },
     "/_private/dashboard/": {
       "filePath": "_private/dashboard/index.tsx",
-      "parent": "/_private"
-    },
-    "/_private/posts/": {
-      "filePath": "_private/posts/index.tsx",
       "parent": "/_private"
     }
   }

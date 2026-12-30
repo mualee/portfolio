@@ -1,4 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { ChevronRight, type LucideIcon } from "lucide-react";
 
 import {
@@ -31,9 +34,10 @@ export function NavMain({
 		}[];
 	}[];
 }) {
+	const t = useTranslations("admin");
 	return (
 		<SidebarGroup>
-			<SidebarGroupLabel>Main Menu</SidebarGroupLabel>
+			<SidebarGroupLabel>{t("menu")}</SidebarGroupLabel>
 			<SidebarMenu>
 				{items.map((item) => (
 					<Collapsible
@@ -55,7 +59,7 @@ export function NavMain({
 									{item.items?.map((subItem) => (
 										<SidebarMenuSubItem key={subItem.title}>
 											<SidebarMenuSubButton asChild>
-												<Link to={subItem.url}>
+												<Link href={subItem.url}>
 													<span>{subItem.title}</span>
 												</Link>
 											</SidebarMenuSubButton>

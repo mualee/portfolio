@@ -1,82 +1,38 @@
+"use client";
+
+import { useTranslations } from "next-intl";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Link } from "@/i18n/navigation";
 import { ModeToggle } from "./mode-toggle";
-import { Link } from "@tanstack/react-router";
 
 interface MobileMenuProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
-	navigationItems: { href: string; label: string }[];
-	linkItems: { to: string; label: string }[];
-	onScrollToSection: (sectionId: string) => void;
-	isIndex: boolean;
+	items: { href: string; label: string }[];
 }
 
-export default function MobileMenu({
-	open,
-	onOpenChange,
-	navigationItems,
-	linkItems,
-	onScrollToSection,
-	isIndex,
-}: MobileMenuProps) {
+export default function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
+	const t = useTranslations("nav");
 	return (
 		<Sheet open={open} onOpenChange={onOpenChange}>
-			<SheetContent className="overflow-y-auto">
+			<SheetContent className="overflow-y-auto" aria-describedby={undefined}>
 				<SheetHeader>
-					<SheetTitle>
-						<div className="flex items-center gap-2">
-							<img
-								src="/logo.png"
-								className="w-12 h-12 dark:invert"
-								alt="logo"
-							/>
-							<span className="text-xl font-bold">Mualee</span>
-						</div>
-					</SheetTitle>
+					<SheetTitle className="text-left">{t("menuTitle")}</SheetTitle>
 				</SheetHeader>
-				<div className="flex flex-col gap-4 my-8">
-					{isIndex ? (
-						navigationItems.map((item) => (
-							<a
-								key={item.href}
-								href={item.href}
-								onClick={(e) => {
-									e.preventDefault();
-									onScrollToSection(item.href.substring(1));
-									onOpenChange(false);
-								}}
-								className="font-semibold"
-							>
-								{item.label}
-							</a>
-						))
-					) : (
-						navigationItems.map((item) => (
-							<Link
-								key={item.href}
-								to="/"
-								hash={item.href.substring(1)}
-								className="font-semibold"
-							>
-								{item.label}
-							</Link>
-						))
-					)}
-					
-					{linkItems.map((item) => (
+				<nav className="my-6 flex flex-col" aria-label={t("main")}>
+					{items.map((item) => (
 						<Link
-							key={item.to}
-							to={item.to}
-							className="font-semibold"
+							key={item.href}
+							href={item.href}
+							onClick={() => onOpenChange(false)}
+							className="py-3 text-lg font-semibold"
 						>
 							{item.label}
 						</Link>
 					))}
-				</div>
-				<div className="pt-4 border-t">
-					<div className="flex flex-col gap-3 mt-2">
-						<ModeToggle />
-					</div>
+				</nav>
+				<div className="border-t pt-6">
+					<ModeToggle />
 				</div>
 			</SheetContent>
 		</Sheet>

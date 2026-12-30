@@ -14,8 +14,9 @@ import {
 	useSphericalJoint,
 } from "@react-three/rapier";
 import { MeshLineGeometry, MeshLineMaterial } from "meshline";
-import tagGLB from '@/assets/mualee.glb';
-import clampImg from '@/assets/lailaolab-clamp-black.jpeg'
+
+const tagGLB = "/models/mualee.glb";
+const clampImg = "/models/strap.jpeg";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 

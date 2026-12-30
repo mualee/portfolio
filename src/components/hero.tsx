@@ -1,32 +1,29 @@
 "use client";
 
-import { Component, lazy, Suspense, useEffect, useState } from "react";
-import type { ReactNode } from "react";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { Component, type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 import { useInView } from "react-intersection-observer";
-import { Facebook, Github, MessageCircleMore } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Stereo } from "@/components/Stereo";
+import { socials } from "@/constants/socials";
+import { site } from "@/seo/site";
 
 // Lazy load Dialog - only needed when user clicks "Download CV"
-const CVDialog = lazy(() => import("@/components/CVDialog"));
-const StereoScene = lazy(() => import("@/components/StereoScene"));
-
-const socials = [
-	{ label: "GitHub", href: "https://github.com/mualee", Icon: Github },
-	{ label: "Facebook", href: "https://www.facebook.com/mualee.vf/", Icon: Facebook },
-	{ label: "WhatsApp", href: "https://wa.me/8562055188317", Icon: MessageCircleMore },
-];
+const CVDialog = dynamic(() => import("@/components/CVDialog"), { ssr: false });
+const StereoScene = dynamic(() => import("@/components/StereoScene"), { ssr: false });
 
 function useMedia(query: string) {
-	const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-	useEffect(() => {
-		const mq = window.matchMedia(query);
-		const update = () => setMatches(mq.matches);
-		update();
-		mq.addEventListener("change", update);
-		return () => mq.removeEventListener("change", update);
-	}, [query]);
-	return matches;
+	return useSyncExternalStore(
+		(onChange) => {
+			const mq = window.matchMedia(query);
+			mq.addEventListener("change", onChange);
+			return () => mq.removeEventListener("change", onChange);
+		},
+		() => window.matchMedia(query).matches,
+		() => false,
+	);
 }
 
 /** The scene is decoration: without WebGL the hero simply stays flat. */
@@ -41,6 +38,7 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 export function Hero() {
+	const t = useTranslations("hero");
 	const [showCVDialog, setShowCVDialog] = useState(false);
 	const [ready, setReady] = useState(false);
 	const wide = useMedia("(min-width: 1024px)");
@@ -62,45 +60,44 @@ export function Hero() {
 			<div className="absolute inset-0" aria-hidden>
 				{ready && (
 					<SceneBoundary>
-						<Suspense fallback={null}>
-							<StereoScene wide={wide} active={inView} still={still} />
-						</Suspense>
+						<StereoScene wide={wide} active={inView} still={still} />
 					</SceneBoundary>
 				)}
 			</div>
 
 			<div className="container mx-auto pointer-events-none relative flex flex-col justify-end gap-8 px-5 pb-12 pt-10 md:px-8 lg:pb-16">
-				<img
+				<Image
 					src="/images/smalls/mualee_small.webp"
-					alt="Mualee portrait"
+					alt={t("portraitAlt")}
 					width={205}
 					height={307}
-					loading="eager"
+					priority
 					className="mx-auto h-[270px] w-[180px] object-cover lg:hidden"
 				/>
 				<h1 className="display -ml-[0.05em] text-[clamp(3.4rem,11.5vw,11rem)]">
-					<Stereo>Mua</Stereo>
-					<br />
-					<Stereo>LEE</Stereo>
+					{(t.raw("name") as string[]).map((part) => (
+						<span key={part} className="block">
+							<Stereo>{part}</Stereo>{" "}
+						</span>
+					))}
 				</h1>
 				<div className="max-w-[34rem] space-y-6">
 					<div className="space-y-2">
 						<p className="text-xl font-bold md:text-2xl">
-							Frontend Developer & Software Tester
+							{t("role")}
 						</p>
 						<p className="text-muted-foreground md:text-lg">
-							I build accessible, responsive, and performant web applications
-							with modern technologies.
+							{t("intro")}
 						</p>
 					</div>
 					<div className="pointer-events-auto flex w-fit flex-wrap items-center gap-2">
 						<Button size="lg" asChild>
-							<a href="https://github.com/mualee" target="_blank" rel="noopener noreferrer">
-								View my work
+							<a href={site.social.github} target="_blank" rel="noopener noreferrer">
+								{t("work")}
 							</a>
 						</Button>
 						<Button size="lg" variant="outline" onClick={() => setShowCVDialog(true)}>
-							Download CV
+							{t("cv")}
 						</Button>
 						<div className="flex">
 							{socials.map(({ label, href, Icon }) => (
@@ -116,9 +113,7 @@ export function Hero() {
 			</div>
 
 			{showCVDialog && (
-				<Suspense fallback={null}>
-					<CVDialog open={showCVDialog} onOpenChange={setShowCVDialog} />
-				</Suspense>
+				<CVDialog open={showCVDialog} onOpenChange={setShowCVDialog} />
 			)}
 		</section>
 	);

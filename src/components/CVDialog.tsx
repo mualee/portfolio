@@ -1,4 +1,8 @@
+"use client";
+
 import { Download } from "lucide-react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import {
 	Dialog,
@@ -14,6 +18,7 @@ interface CVDialogProps {
 }
 
 export default function CVDialog({ open, onOpenChange }: CVDialogProps) {
+	const t = useTranslations("cv");
 	const handleDownloadPNG = () => {
 		const link = document.createElement('a');
 		link.href = '/cv/CV.png';
@@ -34,17 +39,17 @@ export default function CVDialog({ open, onOpenChange }: CVDialogProps) {
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-w-xl max-h-[90vh] overflow-auto">
+			<DialogContent className="max-w-xl max-h-[90vh] overflow-auto" aria-describedby={undefined}>
 				<DialogHeader>
-					<DialogTitle>CV Preview</DialogTitle>
+					<DialogTitle>{t("title")}</DialogTitle>
 				</DialogHeader>
 				<div className="flex items-center justify-center p-4">
-					<img
+					<Image
 						src="/cv/CV.png"
-						alt="CV Preview"
-						width="595"
-						height="842"
-						loading="lazy"
+						alt={t("alt")}
+						width={1190}
+						height={1684}
+						sizes="(min-width: 640px) 576px, 100vw"
 						className="w-full h-auto rounded-lg shadow-lg"
 					/>
 				</div>
@@ -53,7 +58,7 @@ export default function CVDialog({ open, onOpenChange }: CVDialogProps) {
 						variant="outline"
 						onClick={() => onOpenChange(false)}
 					>
-						Cancel
+						{t("cancel")}
 					</Button>
 					<div className="flex gap-2">
 						<Button
@@ -62,7 +67,7 @@ export default function CVDialog({ open, onOpenChange }: CVDialogProps) {
 							className="gap-2"
 						>
 							<Download className="w-4 h-4" />
-							Download PNG
+							{t("png")}
 						</Button>
 						<Button
 							variant="default"
@@ -70,7 +75,7 @@ export default function CVDialog({ open, onOpenChange }: CVDialogProps) {
 							className="gap-2"
 						>
 							<Download className="w-4 h-4" />
-							Download PDF
+							{t("pdf")}
 						</Button>
 					</div>
 				</DialogFooter>

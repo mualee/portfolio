@@ -1,4 +1,6 @@
 // @ts-nocheck
+"use client";
+
 import * as THREE from "three";
 import { AnaglyphEffect } from "three/examples/jsm/effects/AnaglyphEffect.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -29,22 +31,25 @@ function useIsDark() {
 function StereoRenderer() {
 	const { gl, size, viewport } = useThree();
 	const on = useStereo((s) => s.on);
-	const [effect, setEffect] = useState(null);
+	const effect = useRef(null);
 
 	useEffect(() => {
 		const next = new AnaglyphEffect(gl);
-		setEffect(next);
-		return () => next.dispose();
+		effect.current = next;
+		return () => {
+			effect.current = null;
+			next.dispose();
+		};
 	}, [gl]);
 
 	useEffect(() => {
-		effect?.setSize(size.width, size.height);
-	}, [effect, size.width, size.height, viewport.dpr]);
+		effect.current?.setSize(size.width, size.height);
+	}, [gl, size.width, size.height, viewport.dpr]);
 
 	// Default stereo focus is 10 units; the camera sits at 11, so the card
 	// lands near the screen plane while spheres sit in front of and behind it.
 	useFrame(({ gl, scene, camera }) => {
-		if (on && effect) effect.render(scene, camera);
+		if (on && effect.current) effect.current.render(scene, camera);
 		else gl.render(scene, camera);
 	}, 1);
 	return null;

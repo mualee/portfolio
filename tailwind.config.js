@@ -1,11 +1,13 @@
+import animate from "tailwindcss-animate";
+
 /** @type {import('tailwindcss').Config} */
-export default {
+const config = {
     darkMode: ["class"],
-    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+    content: ["./src/**/*.{js,ts,jsx,tsx}"],
 	theme: {
     	extend: {
     		fontFamily: {
-    			sans: ['Archivo', '"Noto Sans Lao"', '"Phetsarath OT"', 'system-ui', 'sans-serif']
+    			sans: ['var(--font-archivo)', 'var(--font-lao)', '"Phetsarath OT"', 'system-ui', 'sans-serif']
     		},
     		borderRadius: {
     			lg: 'var(--radius)',
@@ -88,5 +90,7 @@ export default {
     		}
     	}
     },
-	plugins: [require("tailwindcss-animate")],
+	plugins: [animate],
 };
+
+export default config;

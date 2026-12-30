@@ -4,3 +4,6 @@ dist
 build
 .env
 .vscode
+.next
+next-env.d.ts
+*.tsbuildinfo

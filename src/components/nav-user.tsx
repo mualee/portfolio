@@ -1,7 +1,8 @@
-import { useState } from "react";
+"use client";
 
-// Third Party
-import { useNavigate } from "@tanstack/react-router";
+import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useRouter } from "@/i18n/navigation";
 
 // Icons
 import {
@@ -56,18 +57,17 @@ export function NavUser({
 	};
 }) {
 	const { isMobile } = useSidebar();
-	const navigate = useNavigate();
+	const t = useTranslations("admin");
+	const router = useRouter();
 
 	const [logoutModal, setLogoutModal] = useState(false);
 
 	// Function
 
 	const handleLogout = () => {
-		setLogoutModal(true);
-
 		localStorage.removeItem(AUTH_KEY);
 
-		navigate({ to: "/login", replace: true });
+		router.replace("/login");
 	};
 
 	return (
@@ -113,7 +113,7 @@ export function NavUser({
 							<DropdownMenuGroup>
 								<DropdownMenuItem>
 									<UserCog />
-									Profile
+									{t("profile")}
 								</DropdownMenuItem>
 							</DropdownMenuGroup>
 							<DropdownMenuSeparator />
@@ -121,7 +121,7 @@ export function NavUser({
 							{/* <DropdownMenuSeparator /> */}
 							<DropdownMenuItem onClick={() => setLogoutModal(true)}>
 								<LogOut />
-								Log out
+								{t("logout")}
 							</DropdownMenuItem>
 						</DropdownMenuContent>
 					</DropdownMenu>
@@ -130,16 +130,16 @@ export function NavUser({
 			<AlertDialog open={logoutModal} onOpenChange={setLogoutModal}>
 				<AlertDialogContent>
 					<AlertDialogHeader>
-						<AlertDialogTitle>Are you sure to log out?</AlertDialogTitle>
+						<AlertDialogTitle>{t("logoutConfirm")}</AlertDialogTitle>
 						{/* <AlertDialogDescription>
 							This action cannot be undone. This will permanently delete your
 							account and remove your data from our servers.
 						</AlertDialogDescription> */}
 					</AlertDialogHeader>
 					<AlertDialogFooter>
-						<AlertDialogCancel>Cancel</AlertDialogCancel>
+						<AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
 						<AlertDialogAction onClick={handleLogout}>
-							Confirm
+							{t("confirm")}
 						</AlertDialogAction>
 					</AlertDialogFooter>
 				</AlertDialogContent>
