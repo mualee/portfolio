@@ -28,7 +28,7 @@ create its file in `messages/`, and add its Open Graph code in `src/seo/metadata
 
 To add a public page, add it to `pages` in `src/seo/site.ts` so it reaches the sitemap and llms.txt.
 
-`NEXT_PUBLIC_SITE_URL` overrides the default `https://mualee.com`.
+`NEXT_PUBLIC_SITE_URL` overrides the default `https://jarnmua.com`, set in `src/seo/site.ts`.
 
 `/login`, `/dashboard` and `/posts` are a front-end demo without real authentication.
 

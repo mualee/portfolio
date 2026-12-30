@@ -13,11 +13,11 @@ const apply = (on: boolean) => {
 	document.documentElement.dataset.stereo = on ? "on" : "off";
 };
 
-/** Whether the red/cyan 3D effect is shown, for both the WebGL scene and the type. */
+/** Whether the red/cyan 3D effect is shown, for both the WebGL scene and the type. Off until chosen. */
 export const useStereo = create<StereoState>((set, get) => ({
-	on: true,
+	on: false,
 	restore: () => {
-		const on = localStorage.getItem(KEY) !== "off";
+		const on = localStorage.getItem(KEY) === "on";
 		apply(on);
 		set({ on });
 	},

@@ -1,6 +1,12 @@
+/**
+ * The live domain. mualee.com lapsed and is due to return: change this one line
+ * then, and redirect jarnmua.com to it.
+ */
+const url = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://jarnmua.com").replace(/\/$/, "");
+
 /** Facts about the site that do not depend on the language. */
 export const site = {
-	url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://mualee.com").replace(/\/$/, ""),
+	url,
 	/** Last commit date, set in next.config.ts. Feeds the sitemap, JSON-LD and llms.txt. */
 	updated: process.env.SITE_UPDATED ?? new Date().toISOString().slice(0, 10),
 	created: "2024-01-01",
@@ -25,7 +31,7 @@ export const site = {
 		whatsapp: "https://wa.me/8562055188317",
 	},
 	keywords: [
-		"mualee", "Mua Lee", "mualee.com", "mualee VF", "ມົວລີ", "ມົວ ລີ", "SSMI Laos", "ssmilaos", "ສິນຊັບເມືອງເໜືອ",
+		"mualee", "Mua Lee", new URL(url).hostname, "mualee VF", "ມົວລີ", "ມົວ ລີ", "SSMI Laos", "ssmilaos", "ສິນຊັບເມືອງເໜືອ",
 		"frontend developer", "web developer", "react developer", "next.js developer",
 		"developer laos", "lao developer", "ນັກພັດທະນາເວັບ", "ນັກພັດທະນາ",
 	],

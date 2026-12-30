@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // Runs before first paint so a saved theme or 3D setting never flashes.
 const bootScript = `(function(){var d=document.documentElement,t,s;try{t=localStorage.getItem("vite-ui-theme");s=localStorage.getItem("stereo")}catch(e){}
 if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
-d.classList.add(t);d.dataset.stereo=s==="off"?"off":"on"})()`;
+d.classList.add(t);d.dataset.stereo=s==="on"?"on":"off"})()`;
 
 const gtmScript = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${site.gtmId}');`;
 
@@ -69,6 +69,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 		<html
 			lang={locale}
 			className={`${archivo.variable} ${lao.variable}`}
+			data-stereo="off"
 			data-scroll-behavior="smooth"
 			suppressHydrationWarning
 		>
