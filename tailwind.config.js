@@ -4,6 +4,9 @@ export default {
     content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
 	theme: {
     	extend: {
+    		fontFamily: {
+    			sans: ['Archivo', '"Noto Sans Lao"', '"Phetsarath OT"', 'system-ui', 'sans-serif']
+    		},
     		borderRadius: {
     			lg: 'var(--radius)',
     			md: 'calc(var(--radius) - 2px)',

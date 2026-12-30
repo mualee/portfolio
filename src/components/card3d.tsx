@@ -3,13 +3,8 @@
 "use client";
 import * as THREE from "three";
 import { useEffect, useRef, useState } from "react";
-import { Canvas, extend, useThree, useFrame } from "@react-three/fiber";
-import {
-	useGLTF,
-	useTexture,
-	Environment,
-	Lightformer,
-} from "@react-three/drei";
+import { extend, useThree, useFrame } from "@react-three/fiber";
+import { useGLTF, useTexture } from "@react-three/drei";
 import {
 	BallCollider,
 	CuboidCollider,
@@ -19,7 +14,6 @@ import {
 	useSphericalJoint,
 } from "@react-three/rapier";
 import { MeshLineGeometry, MeshLineMaterial } from "meshline";
-import { useControls } from "leva";
 import tagGLB from '@/assets/mualee.glb';
 import clampImg from '@/assets/lailaolab-clamp-black.jpeg'
 
@@ -30,48 +24,16 @@ useGLTF.preload(tagGLB, false, false);
 
 useTexture.preload(clampImg);
 
-export default function Card3d() {
+/** The draggable ID card. Must be rendered inside a <Canvas>. */
+export default function Card3d({ x = 0 }) {
 	return (
-		<Canvas camera={{ position: [0, 0, 11], fov: 20 }} style={{ width: '100%', height: '100%' }}>
-			<ambientLight intensity={Math.PI} />
-			<Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
-				<Band />
-			</Physics>
-		<Environment blur={0.75}>
-				<Lightformer
-					intensity={2}
-					color="white"
-					position={[0, -1, 5]}
-					rotation={[0, 0, Math.PI / 3]}
-					scale={[100, 0.1, 1]}
-				/>
-				<Lightformer
-					intensity={3}
-					color="white"
-					position={[-1, -1, 1]}
-					rotation={[0, 0, Math.PI / 3]}
-					scale={[100, 0.1, 1]}
-				/>
-				<Lightformer
-					intensity={3}
-					color="white"
-					position={[1, 1, 1]}
-					rotation={[0, 0, Math.PI / 3]}
-					scale={[100, 0.1, 1]}
-				/>
-				<Lightformer
-					intensity={10}
-					color="white"
-					position={[-10, 0, 14]}
-					rotation={[0, Math.PI / 2, Math.PI / 3]}
-					scale={[100, 10, 1]}
-				/>
-			</Environment>
-		</Canvas>
+		<Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
+			<Band x={x} />
+		</Physics>
 	);
 }
 
-function Band({ maxSpeed = 50, minSpeed = 10 }) {
+function Band({ x, maxSpeed = 50, minSpeed = 10 }) {
 	const band = useRef(null);
 	const fixed = useRef(null);
 	const j1 = useRef(null);
@@ -99,12 +61,10 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
 
 	const { width, height } = useThree((state) => state.size);
 	
-	// Responsive positioning
-	const isLargeScreen = width >= 1024; // lg breakpoint
-	const groupPos = isLargeScreen ? [0.5, 4.5, 0] : [0, 4, 0];
-	const j1Pos = isLargeScreen ? [-0.5, 0, 0] : [0.5, 0, 0];
-	const j2Pos = isLargeScreen ? [0, 0, 0] : [1, 0, 0];
-	const j3Pos = isLargeScreen ? [0.5, -0.5, 0] : [1.5, 0, 0];
+	const groupPos = [x, 4.5, 0];
+	const j1Pos = [-0.5, 0, 0];
+	const j2Pos = [0, 0, 0];
+	const j3Pos = [0.5, -0.5, 0];
 	
 	const [curve] = useState(
 		() =>
@@ -176,7 +136,8 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
 
 				ref.current.lerped.lerp(
 					ref.current.translation(),
-					delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed)),
+					// Above 1 the lerp overshoots and the strap flies off at low frame rates.
+					Math.min(1, delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))),
 				);
 			}
 

@@ -1,6 +1,6 @@
 
 import { createFileRoute } from "@tanstack/react-router";
-import { lazy } from "react";
+import { lazy, Suspense } from "react";
 
 // Critical above-fold components loaded immediately
 import Navbar from "@/components/Navbar";
@@ -18,19 +18,19 @@ export const Route = createFileRoute("/")({
 
 function IndexPage() {
 	return (
-		<div className="relative px-4 md:px-0 scroll-smooth">
+		<div className="relative">
 			<Navbar />
-			<main className="pb-20 ">
-				<div className="flex flex-col items-center justify-center gap-12 overflow-hidden overflow-y-auto">
-					<Hero />
+			<main>
+				<Hero />
+				<Suspense fallback={null}>
 					<About />
-					{/* <AllLogo/> */}
 					{/* <Projects /> */}
 					<Skills />
 					<Contact />
-					
-				</div>
+				</Suspense>
 			</main>
-			<Footer />
+			<Suspense fallback={null}>
+				<Footer />
+			</Suspense>
 	</div>);
 }

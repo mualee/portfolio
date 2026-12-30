@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react'
-import { Card, CardContent } from '@/components/ui/card'
+import { Stereo } from '@/components/Stereo'
 import { Button } from '@/components/ui/button'
 import Navbar from '@/components/Navbar'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -76,36 +76,36 @@ function PhotoPage() {
   }
 
   return (
-    <div className="relative px-4 md:px-0 scroll-smooth">
+    <div className="relative">
         <Navbar />
-    <div className="container px-4 py-20 mx-auto">
+    <div className="container mx-auto px-5 py-16 md:px-8">
         
-      <h2 className="mb-8 text-4xl font-bold text-center">Photo Gallery</h2>
+      <h1 className="display mb-12 text-5xl md:text-7xl"><Stereo>Photos</Stereo></h1>
 
-      <div className="max-w-4xl mx-auto">
-        <Card>
-          <CardContent className="p-6">
+      <div>
             {/* Image Grid - 3 columns x 3 rows */}
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+            <div className="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-3">
               {currentImages.map((img) => (
-                <div
+                <button
+                  type="button"
                   key={img.id}
-                  className="overflow-hidden transition-transform rounded-lg cursor-pointer hover:scale-105"
+                  aria-label={`Open photo ${img.id - 1}`}
+                  className="overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   onClick={() => setSelectedImage(img)}
                 >
                   {!loadedImages.has(img.id) && (
-                    <Skeleton className="w-full h-64" />
+                    <Skeleton className="aspect-[4/5] w-full rounded-none" />
                   )}
                   <img
                     src={img.small}
                     alt={img.alt}
-                    className={`object-cover w-full h-64 ${!loadedImages.has(img.id) ? 'hidden' : ''}`}
+                    className={`object-cover w-full aspect-[4/5] ${!loadedImages.has(img.id) ? 'hidden' : ''}`}
                     onLoad={() => handleImageLoad(img.id)}
                   />
                   {/* <div className="p-2 text-sm text-center bg-muted/50">
                     {img.alt}
                   </div> */}
-                </div>
+                </button>
               ))}
             </div>
 
@@ -164,8 +164,6 @@ function PhotoPage() {
                 Next →
               </Button>
             </div>
-          </CardContent>
-        </Card>
       </div>
     </div>  
     </div>

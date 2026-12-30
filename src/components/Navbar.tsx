@@ -2,6 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import { ModeToggle } from "./mode-toggle";
+import { StereoToggle } from "./StereoToggle";
 import { buttonVariants, Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Menu } from 'lucide-react';
@@ -38,12 +39,12 @@ const Navbar = () => {
 
 
 	return (
-		<section className="sticky top-0 z-50 py-1 border bg-background dark:bg-background/80">
-			<div className="container mx-auto">
+		<section className="sticky top-0 z-50 flex h-16 items-center border-b bg-background">
+			<div className="container mx-auto px-5 md:px-8">
 				<nav className="justify-between hidden lg:flex">
 					<div className="flex items-center gap-2">
 						<img src="/logo.png" className="w-12 h-12 dark:invert" alt="logo" />
-						<span className="text-3xl font-bold">Mualee</span>
+						<span className="text-2xl font-bold">Mualee</span>
 					</div>
 					<div className="flex items-center gap-6">
 						<div className="flex items-center">
@@ -120,6 +121,7 @@ const Navbar = () => {
 							))}
 						</div>
 						<div className="flex gap-2 ">
+							<StereoToggle />
 							<ModeToggle />
 						</div>
 					</div>
@@ -134,16 +136,18 @@ const Navbar = () => {
 							/>
 							<span className="text-xl font-bold">Mualee</span>
 						</div>
+						<div className="flex items-center gap-2">
+						<StereoToggle />
 						<Button
 							variant={"outline"}
 							name="mobile_menu"
 							aria-label="Open mobile menu"
 							size={"icon"}
-							className="mr-4"
 							onClick={() => setMobileMenuOpen(true)}
 						>
 							<Menu className="size-4" />
 						</Button>
+						</div>
 						{mobileMenuOpen && (
 							<Suspense fallback={null}>
 								<MobileMenu
